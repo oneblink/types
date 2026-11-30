@@ -444,8 +444,8 @@ export type NSWGovPaySubmissionEvent = FormEventBase & {
 }
 
 export type StripePaymentDisplayDetailKey =
-  | 'STRIPE_CHECKOUT_SESSION_ID'
   | 'STRIPE_PAYMENT_INTENT_ID'
+  | 'STRIPE_RECEIPT_NUMBER'
   | 'STRIPE_CUSTOMER_EMAIL'
   | 'STRIPE_CARD_BRAND'
   | 'STRIPE_CREDIT_CARD_MASK'
