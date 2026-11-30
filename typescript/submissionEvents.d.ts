@@ -451,6 +451,7 @@ export type StripePaymentDisplayDetailKey =
   | 'STRIPE_CREDIT_CARD_MASK'
   | 'STRIPE_AMOUNT'
   | 'STRIPE_CREATED_DATE_TIME'
+  | 'STRIPE_CHARGED_DATE_TIME'
 
 export type StripeSubmissionEvent = FormEventBase & {
   type: 'STRIPE'
