@@ -1060,6 +1060,11 @@ export type StripeCharge = {
   /** Time the charge was created, in seconds since the Unix epoch. */
   created: number
   status: 'failed' | 'pending' | 'succeeded'
+  /**
+   * The transaction number that appears on Stripe email receipts for this
+   * charge. `null` until a receipt has been sent.
+   */
+  receipt_number?: string | null
   /** Details about the payment method at the time of the transaction. */
   payment_method_details?: {
     /** The type of payment method used, e.g. `card`. */
