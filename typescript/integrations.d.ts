@@ -178,7 +178,15 @@ export type IntegrationStripeEnvironment<S = SavedSecret> = {
   secretKey: ConstrainedSecret<S>
   /** The signing secret used to verify webhook events sent from Stripe */
   webhookSigningSecret: ConstrainedSecret<S>
-}
+} & (S extends SavedSecret
+  ? {
+      /**
+       * `true` if `secretKey` is a test mode key. Set by OneBlink from the
+       * secret key prefix when the integration is saved.
+       */
+      isTestMode: boolean
+    }
+  : unknown)
 
 export type IntegrationStripe<S = SavedSecret> = IntegrationBase & {
   type: 'STRIPE'
