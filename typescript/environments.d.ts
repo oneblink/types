@@ -38,6 +38,15 @@ export type ButtonConfiguration = {
 export type FormsAppEnvironmentStyles = BaseFormsAppEnvironmentStyles & {
   /** The absolute URL to the logo image displayed in Forms Apps */
   logoUrl?: string
+  /**
+   * The natural size (in pixels) of the image at `logoUrl`. Set by the API when
+   * `logoUrl` is saved. Used to display the logo at its uploaded size in emails.
+   * Any value sent when saving is ignored.
+   */
+  logoDimensions?: {
+    width: number
+    height: number
+  }
   /** Configuration object for button customization */
   buttons?: {
     /** Button configuration for the Submit button */
