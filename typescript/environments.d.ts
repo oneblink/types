@@ -21,7 +21,10 @@ export type FormsAppEnvironmentColours = {
 export type BaseFormsAppEnvironmentStyles = FormsAppEnvironmentColours & {
   /** CSS applied to the Forms App */
   customCss?: string
-  /** The absolute URL to the favicon image displayed in Forms Apps and any Appless Forms */
+  /**
+   * The absolute URL to the favicon image displayed in Forms Apps and any
+   * Appless Forms
+   */
   faviconUrl?: string
 }
 
@@ -39,9 +42,15 @@ export type FormsAppEnvironmentStyles = BaseFormsAppEnvironmentStyles & {
   /** The absolute URL to the logo image displayed in Forms Apps */
   logoUrl?: string
   /**
+   * Optional alternative text for the logo image at `logoUrl`. Displayed to
+   * screen readers in Forms Apps and used as the `alt` attribute in emails.
+   * When not set, the default alternative text will be used.
+   */
+  logoAltText?: string
+  /**
    * The natural size (in pixels) of the image at `logoUrl`. Set by the API when
-   * `logoUrl` is saved. Used to display the logo at its uploaded size in emails.
-   * Any value sent when saving is ignored.
+   * `logoUrl` is saved. Used to display the logo at its uploaded size in
+   * emails. Any value sent when saving is ignored.
    */
   logoDimensions?: {
     width: number
@@ -67,7 +76,10 @@ export type FormsAppEnvironmentStyles = BaseFormsAppEnvironmentStyles & {
      * https://fonts.google.com/icons
      */
     icon: string
-    /** The accessible label for the icon. This will be displayed to screen readers. */
+    /**
+     * The accessible label for the icon. This will be displayed to screen
+     * readers.
+     */
     accessibleLabel?: string
   }
   /** Granular styling options for forms apps. */
@@ -84,8 +96,7 @@ export type FormsAppEnvironmentSendingAddressResponse =
   }
 
 export interface BaseFormsAppEnvironment
-  extends WithOrganisationAssociation,
-    WithWorkspaceAssociation {
+  extends WithOrganisationAssociation, WithWorkspaceAssociation {
   /** Name of the Forms App Environment */
   name: string
   description?: string
@@ -100,7 +111,10 @@ export interface BaseFormsAppEnvironment
   styles?: FormsAppEnvironmentStyles
   /** The id of the recaptcha integration to be used */
   recaptchaIntegrationDomainId?: string
-  /** The id of the Google Maps integration key to be used for Google Maps elements */
+  /**
+   * The id of the Google Maps integration key to be used for Google Maps
+   * elements
+   */
   googleMapsIntegrationKeyId?: string
   customHostname?: string
 }
