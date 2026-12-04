@@ -42,7 +42,7 @@ export type FormApprovalFormPrefillMapping = {
   approvalPath: FormApprovalPrefillElementPath
 }
 
-export type FormApprovalFlowNodeBase = {
+export type FormApprovalFlowNode = {
   /** The unique label for the node */
   label: string
   /** The group that will be assigned an approval for this node */
@@ -51,7 +51,7 @@ export type FormApprovalFlowNodeBase = {
   approvalFormId?: number
   /**
    * Prefill the approval form from the original submission when the approver
-   * opens it. Requires {@link FormApprovalFlowNodeBase.approvalFormId}.
+   * opens it. Requires {@link FormApprovalFlowNode.approvalFormId}.
    */
   approvalFormPrefillMappings?: FormApprovalFormPrefillMapping[]
   /** Configuration to hide the deny button on approval actioning screens */
@@ -62,7 +62,7 @@ export type FormApprovalFlowNodeBase = {
    * Must contain at least one id when present.
    */
   editableFormElementIds?: string[]
-}
+} & ApprovalStepConditionalProps
 
 export type FlowInstanceNodeMeta = {
   /** The label and value of status e.g {label: 'Approved', value: 'APPROVED'} */
@@ -101,7 +101,7 @@ export type ClarificationRequestEmailTemplateProps = {
   clarificationRequestEmailTemplateId?: number
 }
 
-export type FormApprovalStepConcurrent<T extends FormApprovalFlowNodeBase> = {
+export type FormApprovalStepConcurrent<T extends FormApprovalFlowNode> = {
   /**
    * The type of the approval step. CONCURRENT steps have multiple groups
    * assigned that must be approved in parallel before the flow can move on to
@@ -111,7 +111,7 @@ export type FormApprovalStepConcurrent<T extends FormApprovalFlowNodeBase> = {
   nodes: T[]
 }
 
-export type FormApprovalStepStandard<T extends FormApprovalFlowNodeBase> = {
+export type FormApprovalStepStandard<T extends FormApprovalFlowNode> = {
   /**
    * The type of the approval step. CONCURRENT steps have multiple groups
    * assigned that must be approved in parallel before the flow can move on to
@@ -160,9 +160,6 @@ export type FormApprovalStepPayment = {
   paymentEvent: ApprovalStepPaymentEvent
 } & ApprovalStepConditionalProps
 
-export type FormApprovalFlowNode = FormApprovalFlowNodeBase &
-  ApprovalStepConditionalProps
-
 export type FormApprovalFlowStep =
   | (ClarificationRequestEmailTemplateProps &
       (
@@ -171,7 +168,7 @@ export type FormApprovalFlowStep =
       ))
   | FormApprovalStepPayment
 
-export type FormApprovalFlowInstanceNode = FormApprovalFlowNodeBase & {
+export type FormApprovalFlowInstanceNode = FormApprovalFlowNode & {
   /** Indicates if step has been skipped */
   isSkipped: boolean
   /**
