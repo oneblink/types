@@ -511,16 +511,36 @@ export type BaseFormSubmissionPayment = _BaseFormSubmissionPayment &
 export type CPPayPayment = BaseFormSubmissionPayment & {
   type: CPPaySubmissionEvent['type']
   paymentTransaction?:
+    | {
+        cpPayVersion?: never
+        redirectUrl?: never
+      }
     | ({
         cpPayVersion?: 'v1'
+        redirectUrl?: never
       } & Required<
         cpPayV1Components['schemas']['ValidateTransactionResultDto']
       >)
     | ({
         cpPayVersion: 'v2'
+        redirectUrl?: never
       } & Required<
         cpPayV2Components['schemas']['TransactionDetailsViewModelResponseEnvelope']
       >)
+    | {
+        cpPayVersion?: never
+        /** The URL to redirect the user back to after a payment attempt */
+        redirectUrl: string
+        /** The id of the OneBlink -> CP_PAY integration gateway to be used. */
+        integrationGatewayId: string
+        /**
+         * The CivicPlus Pay (API v2) response, once the transaction has been
+         * completed.
+         */
+        cpPayResponse?: Required<
+          cpPayV2Components['schemas']['TransactionDetailsViewModelResponseEnvelope']
+        >
+      }
 }
 
 interface WestpacQuickStreamLinks {
