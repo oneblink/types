@@ -508,19 +508,22 @@ export type BaseFormSubmissionPayment = _BaseFormSubmissionPayment &
       }
   )
 
+export interface CPPayV2PaymentTransaction extends Required<
+  cpPayV2Components['schemas']['TransactionDetailsViewModelResponseEnvelope']
+> {
+  cpPayVersion: 'v2'
+}
+
+export interface CPPayPaymentTransactionMap {
+  v1: {
+    cpPayVersion?: 'v1'
+  } & Required<cpPayV1Components['schemas']['ValidateTransactionResultDto']>
+  v2: CPPayV2PaymentTransaction
+}
+
 export type CPPayPayment = BaseFormSubmissionPayment & {
   type: CPPaySubmissionEvent['type']
-  paymentTransaction?:
-    | ({
-        cpPayVersion?: 'v1'
-      } & Required<
-        cpPayV1Components['schemas']['ValidateTransactionResultDto']
-      >)
-    | ({
-        cpPayVersion: 'v2'
-      } & Required<
-        cpPayV2Components['schemas']['TransactionDetailsViewModelResponseEnvelope']
-      >)
+  paymentTransaction?: CPPayPaymentTransactionMap[keyof CPPayPaymentTransactionMap]
 }
 
 interface WestpacQuickStreamLinks {
