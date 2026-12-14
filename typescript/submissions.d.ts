@@ -178,6 +178,11 @@ export type FormSubmissionMeta = NewFormSubmissionMeta & {
    * indicates there is more than one version of the submission.
    */
   lastEdit?: FormSubmissionMetaEdit
+  /**
+   * Whether or not the submission is archived. Omitted when the submission is
+   * not archived. Who archived it and when is recorded in the audit logs.
+   */
+  isArchived?: boolean
 }
 
 export type FormSubmissionApprovalEditContext = {
