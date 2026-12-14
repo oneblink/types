@@ -179,19 +179,19 @@ export type FormSubmissionMeta = NewFormSubmissionMeta & {
    */
   lastEdit?: FormSubmissionMetaEdit
   /**
-   * The date and time (in ISO format) the submission was archived. Omitted
-   * when the submission is not archived.
+   * When and by whom the submission was archived. Omitted when the submission
+   * is not archived.
    */
-  archivedAt?: string
-  /**
-   * The user or developer key that archived the submission. Omitted when the
-   * submission is not archived.
-   */
-  archivedBy?: {
-    /** The UserProfile of the user who archived the submission */
-    user?: UserProfile
-    /** Information about the key that archived the submission */
-    key?: DeveloperKeyReference
+  archived?: {
+    /** The date and time (in ISO format) the submission was archived */
+    at: string
+    /** The user or developer key that archived the submission */
+    by: {
+      /** The UserProfile of the user who archived the submission */
+      user?: UserProfile
+      /** Information about the key that archived the submission */
+      key?: DeveloperKeyReference
+    }
   }
 }
 
