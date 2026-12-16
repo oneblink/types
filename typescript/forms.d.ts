@@ -49,6 +49,15 @@ export type HintPositionEnum = 'BELOW_LABEL' | 'TOOLTIP'
  */
 export type FormElementHiddenFromAudience = 'SUBMITTER' | 'APPROVER'
 
+/**
+ * The number of columns, out of 12, that a form element can span.
+ *
+ * - `4` — one third
+ * - `6` — one half
+ * - `8` — two thirds
+ */
+export type FormElementColumnSpan = 4 | 6 | 8
+
 export type _FormElementBase = {
   isNew?: boolean
   /**
@@ -94,6 +103,11 @@ export type _FormElementBase = {
    * all audiences, which preserves the original `isHidden` behaviour.
    */
   hiddenFrom?: FormElementHiddenFromAudience[]
+  /**
+   * The number of columns, out of 12, that the element spans. Omitted means the
+   * element is full width.
+   */
+  columnSpan?: FormElementColumnSpan
 }
 
 export type FormElementBase = _FormElementBase &
