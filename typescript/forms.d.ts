@@ -94,7 +94,14 @@ export type _FormElementBase = {
    * all audiences, which preserves the original `isHidden` behaviour.
    */
   hiddenFrom?: FormElementHiddenFromAudience[]
+  /**
+   * The number of columns (out of 3) the element spans within its parent.
+   * Omitted means the element spans the full width of its parent (`3`).
+   */
+  columnSpan?: FormElementColumnSpan
 }
+
+export type FormElementColumnSpan = 1 | 1.5 | 2 | 3
 
 export type FormElementBase = _FormElementBase &
   FormElementHint & {
