@@ -156,6 +156,12 @@ export type NewFormSubmissionMeta = {
   ipAddress?: string
   /** Information about the key that was used to submitted the form */
   key?: DeveloperKeyReference
+  /**
+   * Where the submission data is stored in S3. Omitted for submissions stored
+   * before this was recorded, which are always at
+   * `submissions/{formId}/{submissionId}.json`.
+   */
+  s3?: S3Configuration
 }
 
 export type FormSubmissionMeta = NewFormSubmissionMeta & {
