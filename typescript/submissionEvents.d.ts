@@ -518,6 +518,7 @@ export type FormElementMapping<T> = T &
     | {
         type: 'PAYMENT_DETAIL'
         key: PaymentDisplayDetailKey
+        approvalStepLabel?: string
       }
   )
 
